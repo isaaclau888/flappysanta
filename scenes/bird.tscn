@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://d0qrymvohw433"]
+
+[ext_resource type="Script" uid="uid://bln3wslqt1caq" path="res://scripts/bird.gd" id="1_3po83"]
+[ext_resource type="Texture2D" uid="uid://ct4u83tlkgdpd" path="res://flappy_bird_assets/santa.png" id="2_3po83"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_of06x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3po83")
+}],
+"loop": 1,
+"name": &"flying",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iy36q"]
+radius = 29.0
+height = 64.0
+
+[node name="Bird" type="CharacterBody2D" unique_id=1691578875]
+script = ExtResource("1_3po83")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1660407934]
+scale = Vector2(0.20117189, 0.20117189)
+sprite_frames = SubResource("SpriteFrames_of06x")
+animation = &"flying"
+frame_progress = 0.5806308
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1286463264]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_iy36q")
